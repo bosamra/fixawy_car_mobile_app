@@ -21,7 +21,6 @@ class SplashPage extends StatelessWidget {
           SafeArea(
             child: Stack(
               children: [
-                const Positioned(top: 12, right: 24, child: _LocationTag()),
                 const Center(child: _Brand()),
                 const Positioned(
                   left: 0,
@@ -55,15 +54,6 @@ class _GlowBackground extends StatelessWidget {
   }
 }
 
-class _LocationTag extends StatelessWidget {
-  const _LocationTag();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Row();
-  }
-}
-
 class _Brand extends StatelessWidget {
   const _Brand();
 
@@ -73,45 +63,32 @@ class _Brand extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 120,
-          height: 120,
+          width: 180,
+          height: 180,
           decoration: BoxDecoration(
-            color: const Color(0xFF16305A),
             shape: BoxShape.circle,
             border: Border.all(color: const Color(0x33FFFFFF), width: 2),
           ),
           child: ClipOval(
-            child: Padding(
-              padding: const EdgeInsets.all(22),
-              child: SafeAssetImage(
-                path: splashLogoImage,
-                fallbackIcon: Icons.car_repair,
-                iconColor: MyColors.accentYellow,
-                fallbackBackground: Colors.transparent,
-                iconSize: 56,
-                fit: BoxFit.contain,
-              ),
+            child: SafeAssetImage(
+              path: splashLogoImage,
+              fallbackIcon: Icons.car_repair,
+              iconColor: MyColors.accentYellow,
+              fallbackBackground: const Color(0xFF16305A),
+              iconSize: 80,
+              fit: BoxFit.cover,
             ),
-          ),
-        ),
-        const SizedBox(height: 24),
-        const Text(
-          'Fixawy',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 40,
-            fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: 8),
         const Text(
           'Your Car Care,',
-          style: TextStyle(color: Color(0xCCFFFFFF), fontSize: 20),
+          style: TextStyle(color: Color(0xCCFFFFFF), fontSize: 18),
         ),
         const SizedBox(height: 6),
         const Text(
           'Wherever You Are.',
-          style: TextStyle(color: Color(0xCCFFFFFF), fontSize: 22),
+          style: TextStyle(color: Color(0xCCFFFFFF), fontSize: 18),
         ),
       ],
     );

@@ -16,8 +16,6 @@ class OnboardingController extends GetxController {
 
   void onPageChanged(int index) => currentIndex.value = index;
 
-  void goBack() => _animateTo(currentIndex.value - 1);
-
   void next() {
     if (isLastPage) {
       finish();
@@ -25,8 +23,6 @@ class OnboardingController extends GetxController {
       _animateTo(currentIndex.value + 1);
     }
   }
-
-  void skip() => finish();
 
   void finish() => onFinished?.call();
 

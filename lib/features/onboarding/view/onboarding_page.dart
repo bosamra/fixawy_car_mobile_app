@@ -7,7 +7,6 @@ import '../../../core/widgets/primary_btn.dart';
 import '../controller/onboarding_controller.dart';
 import '../model/onboarding_model.dart';
 import '../widgets/onboarding_hero.dart';
-import '../widgets/onboarding_top_bar.dart';
 
 class OnboardingPage extends StatelessWidget {
   final VoidCallback? onFinished;
@@ -28,7 +27,7 @@ class OnboardingPage extends StatelessWidget {
                 controller: c.pageController,
                 onPageChanged: c.onPageChanged,
                 itemCount: c.pages.length,
-                itemBuilder: (_, i) => _Slide(model: c.pages[i], controller: c),
+                itemBuilder: (_, i) => _Slide(model: c.pages[i]),
               ),
             ),
             Obx(
@@ -48,9 +47,8 @@ class OnboardingPage extends StatelessWidget {
 
 class _Slide extends StatelessWidget {
   final OnboardingModel model;
-  final OnboardingController controller;
 
-  const _Slide({required this.model, required this.controller});
+  const _Slide({required this.model});
 
   @override
   Widget build(BuildContext context) {
@@ -58,27 +56,9 @@ class _Slide extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         children: [
-          const SizedBox(height: 12),
-          OnboardingTopBar(
-            model: model,
-            onBack: controller.goBack,
-            onSkip: controller.skip,
-          ),
           Expanded(
             child: Center(child: OnboardingHero(model: model)),
           ),
-          if (model.stepLabel != null) ...[
-            Text(
-              model.stepLabel!,
-              style: const TextStyle(
-                color: MyColors.textGray,
-                fontSize: 11,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 10),
-          ],
           Text(
             model.title,
             textAlign: TextAlign.center,

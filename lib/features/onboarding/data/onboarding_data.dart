@@ -36,7 +36,7 @@ const List<OnboardingModel> onboardingPages = [
     buttonText: 'Get Started',
     imagePath: onboardingImage3,
     fallbackIcon: Icons.map_outlined,
-    aspectRatio: 1.1,
+    aspectRatio: 1.5,
     heroGradient: true,
   ),
 ];

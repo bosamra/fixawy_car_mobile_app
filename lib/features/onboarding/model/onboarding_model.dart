@@ -32,9 +32,6 @@ class OnboardingModel {
   final String imagePath;
   final IconData fallbackIcon;
   final double aspectRatio;
-  final bool showBack;
-  final String? chipText;
-  final String? stepLabel;
   final bool heroGradient;
   final List<HeroBadge> badges;
   final List<FooterItem> footerItems;
@@ -46,9 +43,6 @@ class OnboardingModel {
     required this.imagePath,
     required this.fallbackIcon,
     required this.aspectRatio,
-    this.showBack = false,
-    this.chipText,
-    this.stepLabel,
     this.heroGradient = false,
     this.badges = const [],
     this.footerItems = const [],

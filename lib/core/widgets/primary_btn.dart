@@ -19,22 +19,6 @@ class PrimaryBtn extends StatelessWidget {
     this.fontWeight = FontWeight.normal,
   });
 
-  factory PrimaryBtn.greenBtn(String text, {VoidCallback? onTap}) =>
-      PrimaryBtn._(
-        backgroundColor: MyColors.primaryColor,
-        textColor: Colors.white,
-        text: text,
-        onTap: onTap,
-      );
-
-  factory PrimaryBtn.whiteBtn(String text, {VoidCallback? onTap}) =>
-      PrimaryBtn._(
-        backgroundColor: Colors.white,
-        textColor: Colors.black,
-        text: text,
-        onTap: onTap,
-      );
-
   factory PrimaryBtn.yellowBtn(String text, {VoidCallback? onTap}) =>
       PrimaryBtn._(
         backgroundColor: MyColors.accentYellow,
