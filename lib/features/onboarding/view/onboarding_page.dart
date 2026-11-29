@@ -112,31 +112,6 @@ class _BottomArea extends StatelessWidget {
           PageDots(count: count, index: index),
           const SizedBox(height: 20),
           PrimaryBtn.yellowBtn(model.buttonText, onTap: onNext),
-          if (model.footerItems.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 16,
-              children: model.footerItems
-                  .map(
-                    (f) => Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(f.icon, size: 13, color: MyColors.textGray),
-                        const SizedBox(width: 4),
-                        Text(
-                          f.text,
-                          style: const TextStyle(
-                            color: MyColors.textGray,
-                            fontSize: 11,
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                  .toList(),
-            ),
-          ],
         ],
       ),
     );

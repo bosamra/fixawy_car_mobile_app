@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 
 import '../../login/view/login_page.dart';
 import '../../onboarding/view/onboarding_page.dart';
-import '../../onboarding/controller/onboarding_controller.dart';
 
 class SplashController extends GetxController {
   static const Duration splashDuration = Duration(milliseconds: 3500);
@@ -18,10 +17,7 @@ class SplashController extends GetxController {
       splashDuration,
       () => Get.off(
         () => OnboardingPage(
-          onFinished: () {
-            Get.delete<OnboardingController>();
-            Get.offAll(() => const LoginPage());
-          },
+          onFinished: () => Get.offAll(() => const LoginPage()),
         ),
       ),
     );

@@ -1,30 +1,5 @@
 import 'package:flutter/material.dart';
 
-class HeroBadge {
-  final String text;
-  final Alignment alignment;
-  final Color background;
-  final Color textColor;
-  final IconData icon;
-  final Color iconColor;
-
-  const HeroBadge({
-    required this.text,
-    required this.alignment,
-    required this.background,
-    required this.textColor,
-    required this.icon,
-    required this.iconColor,
-  });
-}
-
-class FooterItem {
-  final IconData icon;
-  final String text;
-
-  const FooterItem({required this.icon, required this.text});
-}
-
 class OnboardingModel {
   final String title;
   final String description;
@@ -33,8 +8,6 @@ class OnboardingModel {
   final IconData fallbackIcon;
   final double aspectRatio;
   final bool heroGradient;
-  final List<HeroBadge> badges;
-  final List<FooterItem> footerItems;
 
   const OnboardingModel({
     required this.title,
@@ -44,7 +17,5 @@ class OnboardingModel {
     required this.fallbackIcon,
     required this.aspectRatio,
     this.heroGradient = false,
-    this.badges = const [],
-    this.footerItems = const [],
   });
 }

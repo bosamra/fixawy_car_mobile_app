@@ -8,10 +8,6 @@ class LoginController extends GetxController {
 
   void togglePassword() => obscurePassword.toggle();
 
-  void login() {
-    // TODO: API
-  }
-
   @override
   void onClose() {
     identifierController.dispose();
