@@ -138,21 +138,33 @@ class _Logo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const SizedBox(
-          width: 150,
-          height: 150,
-          child: SafeAssetImage(
-            path: loginImage4,
-            fallbackIcon: Icons.car_repair,
-            iconColor: MyColors.navy,
-            fallbackBackground: Colors.transparent,
-            fit: BoxFit.contain,
-          ),
+    return Container(
+      width: 150,
+      height: 150,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(32),
+        border: Border.all(
+          color: MyColors.accentYellow.withValues(alpha: 0.4),
+          width: 1.5,
         ),
-      ],
+        boxShadow: [
+          BoxShadow(
+            color: MyColors.navy.withValues(alpha: 0.18),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(32),
+        child: const SafeAssetImage(
+          path: loginImage4,
+          fallbackIcon: Icons.car_repair,
+          iconColor: MyColors.navy,
+          fallbackBackground: Colors.white,
+          fit: BoxFit.cover,
+        ),
+      ),
     );
   }
 }
