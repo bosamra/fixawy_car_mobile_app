@@ -26,7 +26,11 @@ class OnboardingHero extends StatelessWidget {
           borderRadius: BorderRadius.circular(28),
           border: Border.all(color: Colors.white, width: 1.5),
           boxShadow: const [
-            BoxShadow(color: Color(0x14000000), blurRadius: 24, offset: Offset(0, 8)),
+            BoxShadow(
+              color: Color(0x14000000),
+              blurRadius: 24,
+              offset: Offset(0, 8),
+            ),
           ],
         ),
         child: AspectRatio(
@@ -39,15 +43,6 @@ class OnboardingHero extends StatelessWidget {
                   child: SafeAssetImage(
                     path: model.imagePath,
                     fallbackIcon: model.fallbackIcon,
-                  ),
-                ),
-              ),
-              ...model.badges.map(
-                (b) => Align(
-                  alignment: b.alignment,
-                  child: Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: _Badge(badge: b),
                   ),
                 ),
               ),
@@ -72,7 +67,11 @@ class _Badge extends StatelessWidget {
         color: badge.background,
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [
-          BoxShadow(color: Color(0x1F000000), blurRadius: 8, offset: Offset(0, 2)),
+          BoxShadow(
+            color: Color(0x1F000000),
+            blurRadius: 8,
+            offset: Offset(0, 2),
+          ),
         ],
       ),
       child: Row(

@@ -29,6 +29,15 @@ class PrimaryBtn extends StatelessWidget {
         fontWeight: FontWeight.w600,
       );
 
+  factory PrimaryBtn.navyBtn(String text, {VoidCallback? onTap}) =>
+      PrimaryBtn._(
+        backgroundColor: MyColors.navy,
+        textColor: Colors.white,
+        text: text,
+        onTap: onTap,
+        fontWeight: FontWeight.w600,
+      );
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

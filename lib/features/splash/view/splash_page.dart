@@ -63,13 +63,29 @@ class _Brand extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 180,
-          height: 180,
+          width: 200,
+          height: 200,
           decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: const Color(0x33FFFFFF), width: 2),
+            borderRadius: BorderRadius.circular(40),
+            border: Border.all(
+              color: MyColors.accentYellow.withValues(alpha: 0.35),
+              width: 1.5,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.35),
+                blurRadius: 30,
+                offset: const Offset(0, 12),
+              ),
+              BoxShadow(
+                color: MyColors.accentYellow.withValues(alpha: 0.12),
+                blurRadius: 40,
+                spreadRadius: 2,
+              ),
+            ],
           ),
-          child: ClipOval(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(40),
             child: SafeAssetImage(
               path: splashLogoImage,
               fallbackIcon: Icons.car_repair,
@@ -80,7 +96,7 @@ class _Brand extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 28),
         const Text(
           'Your Car Care,',
           style: TextStyle(color: Color(0xCCFFFFFF), fontSize: 18),
