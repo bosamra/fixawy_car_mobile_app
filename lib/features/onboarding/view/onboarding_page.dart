@@ -15,30 +15,31 @@ class OnboardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Get.put(OnboardingController(onFinished: onFinished));
-
-    return Scaffold(
-      backgroundColor: MyColors.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: PageView.builder(
-                controller: c.pageController,
-                onPageChanged: c.onPageChanged,
-                itemCount: c.pages.length,
-                itemBuilder: (_, i) => _Slide(model: c.pages[i]),
+    return GetBuilder<OnboardingController>(
+      init: OnboardingController(onFinished: onFinished),
+      builder: (c) => Scaffold(
+        backgroundColor: MyColors.background,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: PageView.builder(
+                  controller: c.pageController,
+                  onPageChanged: c.onPageChanged,
+                  itemCount: c.pages.length,
+                  itemBuilder: (_, i) => _Slide(model: c.pages[i]),
+                ),
               ),
-            ),
-            Obx(
-              () => _BottomArea(
-                model: c.pages[c.currentIndex.value],
-                index: c.currentIndex.value,
-                count: c.pages.length,
-                onNext: c.next,
+              Obx(
+                () => _BottomArea(
+                  model: c.pages[c.currentIndex.value],
+                  index: c.currentIndex.value,
+                  count: c.pages.length,
+                  onNext: c.next,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
