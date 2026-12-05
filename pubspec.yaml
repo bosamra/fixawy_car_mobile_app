@@ -1,5 +1,5 @@
 name: fixawy_car_mobile_app
-description: "Fixawy - car care app (splash + onboarding)."
+description: "Fixawy - car care app."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -13,13 +13,22 @@ dependencies:
   get: ^4.7.3
   # show onboarding one more
   shared_preferences: ^2.3.2
+  # Api
+  dio: ^5.7.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
   assets:
     - assets/images/
+# add icon for app
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/icon.jpg"
+  remove_alpha_ios: true

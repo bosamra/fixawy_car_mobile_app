@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/orders/user/1"
+method: GET
+headers:
+  Authorization: Bearer {{authToken}}
+  Accept-Language: en
+order: 3000

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/login"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept-Language: ar
+body:
+  type: text
+  content: |-
+    {
+      "email": "john@example.com",
+      "password": "password"
+    }
+order: 2000

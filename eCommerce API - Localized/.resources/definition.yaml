@@ -1,0 +1,6 @@
+$kind: collection
+description: Complete eCommerce API with standardized responses and Arabic/English localization
+variables:
+  baseUrl1: http://localhost:3000
+  authToken: ""
+  baseUrl: ""

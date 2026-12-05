@@ -47,7 +47,7 @@ class LoginPage extends StatelessWidget {
                 const SizedBox(height: 24),
                 AppTextField(
                   controller: c.identifierController,
-                  hint: 'Phone Number or Email',
+                  hint: 'Email',
                   icon: Icons.person_outline,
                   keyboardType: TextInputType.emailAddress,
                 ),
@@ -81,7 +81,10 @@ class LoginPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                PrimaryBtn.navyBtn('Login', onTap: () {}),
+                PrimaryBtn.navyBtn(
+                  c.isLoading ? 'Signing in...' : 'Login',
+                  onTap: c.isLoading ? null : c.login,
+                ),
                 const SizedBox(height: 20),
                 Row(
                   children: const [

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/helpers/session_helper.dart';
+import '../../home/home_page.dart';
 import '../../login/view/login_page.dart';
 import '../../onboarding/view/onboarding_page.dart';
 
@@ -22,10 +24,17 @@ class SplashController extends GetxController {
     final prefs = await SharedPreferences.getInstance();
     final seen = prefs.getBool(onboardingSeenKey) ?? false;
 
-    if (seen) {
-      Get.off(() => const LoginPage());
-    } else {
+    if (!seen) {
       Get.off(() => OnboardingPage(onFinished: () => _finishOnboarding()));
+      return;
+    }
+
+    // المستخدم عمل Login قبل كده؟ يدخل الـ Home علطول
+    final token = await SessionHelper.getToken();
+    if (token != null && token.isNotEmpty) {
+      Get.off(() => const HomePage());
+    } else {
+      Get.off(() => const LoginPage());
     }
   }
 

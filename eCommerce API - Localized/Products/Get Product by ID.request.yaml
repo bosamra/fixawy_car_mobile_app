@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/products/1"
+method: GET
+headers:
+  Accept-Language: en
+order: 3000

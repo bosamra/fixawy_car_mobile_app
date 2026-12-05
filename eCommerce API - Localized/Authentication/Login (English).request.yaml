@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/login"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept-Language: en
+body:
+  type: text
+  content: |-
+    {
+      "email": "john@example.com",
+      "password": "password"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200) {
+          const response = pm.response.json();
+          pm.environment.set('authToken', response.data.token);
+          console.log('Token saved:', response.data.token);
+      }
+    language: text/javascript
+order: 1000

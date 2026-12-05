@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/cart/1"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{authToken}}
+  Accept-Language: en
+body:
+  type: text
+  content: |-
+    {
+      "quantity": 5
+    }
+order: 3000

@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'core/const/colors.dart';
+import 'core/helpers/network/network_helper.dart';
 import 'features/splash/view/splash_page.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  NetworkHelper.initializeDio();
   runApp(const FixawyApp());
 }
 
